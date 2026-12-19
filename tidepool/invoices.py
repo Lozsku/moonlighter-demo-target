@@ -38,7 +38,7 @@ def render_invoice(order: Order, customer: Customer, catalog: dict[str, Product]
     for line in order.lines:
         try:
             product = catalog[line.sku]
-        except:
+        except KeyError:
             continue
         lineTotal = line_total(product, line.qty)
         subtotal += lineTotal
