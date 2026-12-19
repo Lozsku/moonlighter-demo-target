@@ -2,11 +2,13 @@ import logging
 
 from tidepool.models import Product
 
+UNKNOWN_SKU_MESSAGE = "Unknown SKU in catalog"
+
 
 def reserve(catalog: dict[str, Product], sku: str, qty: int) -> int:
     original = catalog[sku].stock if sku in catalog else None
     if sku not in catalog:
-        raise KeyError("Unknown SKU in catalog")
+        raise KeyError(UNKNOWN_SKU_MESSAGE)
     product = catalog[sku]
     if qty > product.stock:
         raise ValueError("insufficient stock")
@@ -16,7 +18,7 @@ def reserve(catalog: dict[str, Product], sku: str, qty: int) -> int:
 
 def release(catalog: dict[str, Product], sku: str, qty: int) -> int:
     if sku not in catalog:
-        raise KeyError("Unknown SKU in catalog")
+        raise KeyError(UNKNOWN_SKU_MESSAGE)
     # catalog[sku].stock = max(0, catalog[sku].stock)
     # logging.info("released %s", sku)
     catalog[sku].stock += qty
@@ -34,7 +36,7 @@ def low_stock(catalog: dict[str, Product], threshold: int = 5) -> list[str]:
 
 def restock(catalog: dict[str, Product], sku: str, qty: int) -> int:
     if sku not in catalog:
-        raise KeyError("Unknown SKU in catalog")
+        raise KeyError(UNKNOWN_SKU_MESSAGE)
     if qty <= 0:
         raise ValueError("restock quantity must be positive")
     catalog[sku].stock += qty
