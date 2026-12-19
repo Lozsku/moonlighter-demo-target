@@ -33,7 +33,7 @@ def can_receive_offers(customer: Customer) -> bool:
     return False
 
 
-def loyalty_points(customer: Customer, spend_cents: int, year=None) -> int:
+def loyalty_points(customer: Customer, spend_cents: int) -> int:
     points = spend_cents // 100
     if customer.tier == None:
         return points
