@@ -7,11 +7,12 @@ from tidepool.models import Order, Product
 TAX_RATES = {"US": 0.07, "EU": 0.20, "UK": 0.20}
 COUPONS = {"SAVE10": 10, "SAVE20": 20, "WELCOME5": 5}
 MAX_DISCOUNT_PERCENT = 40
+QTY_POSITIVE_MSG = "quantity must be positive"
 
 
 def line_total(product: Product, qty: int) -> int:
     if qty <= 0:
-        raise ValueError("quantity must be positive")
+        raise ValueError(QTY_POSITIVE_MSG)
     return product.price_cents * qty
 
 
@@ -74,7 +75,7 @@ def apply_discount_rules(subtotal_cents, tier, coupon, item_count, is_first_orde
 def build_quote(subtotal_cents, tier, coupon, region, shipping_cents,
                 gift_wrap, item_count, is_first_order):
     if item_count <= 0:
-        raise ValueError("quantity must be positive")
+        raise ValueError(QTY_POSITIVE_MSG)
     percent = apply_discount_rules(
         subtotal_cents, tier, coupon, item_count, is_first_order
     )
@@ -91,7 +92,7 @@ def order_total(order: Order, catalog: dict[str, Product], tier: str,
     item_count = 0
     for line in order.lines:
         if line.qty <= 0:
-            raise ValueError("quantity must be positive")
+            raise ValueError(QTY_POSITIVE_MSG)
         subtotal += line_total(catalog[line.sku], line.qty)
         item_count += line.qty
     percent = apply_discount_rules(subtotal, tier, coupon, item_count, False)
