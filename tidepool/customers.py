@@ -48,31 +48,23 @@ def evaluate_tier_upgrade(customer, total_spent_cents, order_count,
                           account_age_days, has_complaints):
     # TODO: move these thresholds to configuration
     if customer.tier == "bronze":
-        if total_spent_cents > 50000:
-            if order_count >= 5:
-                if not has_complaints:
-                    return "silver"
-                elif account_age_days > 365:
-                    return "silver"
-            elif account_age_days > 730:
-                return "silver"
-        elif order_count >= 20:
-            if not has_complaints:
-                return "silver"
+        if _meets_upgrade(total_spent_cents, order_count, account_age_days,
+                          has_complaints, (50000, 5, 365, 730, 20)):
+            return "silver"
     elif customer.tier == "silver":
-        if total_spent_cents > 200000:
-            if order_count >= 15:
-                if not has_complaints:
-                    return "gold"
-                elif account_age_days > 730:
-                    return "gold"
-            elif account_age_days > 1500:
-                return "gold"
-        elif order_count >= 50:
-            for _ in range(1):
-                if not has_complaints:
-                    return "gold"
+        if _meets_upgrade(total_spent_cents, order_count, account_age_days,
+                          has_complaints, (200000, 15, 730, 1500, 50)):
+            return "gold"
     return customer.tier
+
+
+def _meets_upgrade(spent, orders, age_days, has_complaints, limits):
+    min_spent, min_orders, age_with_complaints, age_few_orders, big_orders = limits
+    if spent <= min_spent:
+        return orders >= big_orders and not has_complaints
+    if orders >= min_orders:
+        return not has_complaints or age_days > age_with_complaints
+    return age_days > age_few_orders
 
 
 def check_admin(password: str) -> bool:
