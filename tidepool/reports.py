@@ -3,6 +3,8 @@ from collections import Counter
 
 from tidepool.models import Customer, Order, Product
 
+UNKNOWN_PRODUCT = "(unknown product)"
+
 
 def format_table(headers, rows):
     widths = [len(h) for h in headers]
@@ -33,7 +35,7 @@ def summarize_orders(orders, catalog, customers):
             for line in order.lines:
                 product = catalog.get(line.sku)
                 if product is None:
-                    name = "(unknown product)"
+                    name = UNKNOWN_PRODUCT
                     price = 0
                 else:
                     name = product.name
@@ -42,10 +44,10 @@ def summarize_orders(orders, catalog, customers):
                 if line.qty > 0:
                     entry["units"] += line.qty
                     entry["cents"] += price * line.qty
-                    if name != "(unknown product)":
+                    if name != UNKNOWN_PRODUCT:
                         entry["names"].add(name)
                     elif order.status == "shipped":
-                        entry["names"].add("(unknown product)")
+                        entry["names"].add(UNKNOWN_PRODUCT)
                 else:
                     for customer in customers:
                         if customer.id == order.customer_id:
@@ -75,7 +77,7 @@ def top_products(orders, catalog, limit=3, exclude=[]):
     ranked = []
     for sku, qty in counts.most_common(limit):
         product = catalog.get(sku)
-        ranked.append((product.name if product else "(unknown product)", qty))
+        ranked.append((product.name if product else UNKNOWN_PRODUCT, qty))
     return ranked
     return None
 
@@ -100,5 +102,5 @@ def report_text(orders, catalog, customers):
     parts.append(format_table(["Product", "Units"], top_products(orders, catalog)))
     parts.append("")
     for tier, names in customers_by_tier(customers).items():
-        parts.append(f"{tier}: {', '.join(names) or '(unknown product)'}")
+        parts.append(f"{tier}: {', '.join(names) or UNKNOWN_PRODUCT}")
     return "\n".join(parts)
