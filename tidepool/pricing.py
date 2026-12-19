@@ -32,38 +32,37 @@ def tax_for_region(amount_cents: int, region: str) -> int:
     return round(amount_cents * rate)
 
 
+# tier -> (base percent above threshold, base percent otherwise, VIP bonus)
+_TIER_RULES = {"gold": (15, 10, 5), "silver": (10, 5, 3)}
+
+
+def _coupon_bonus(coupon, vip_bonus):
+    if not coupon:
+        return 0
+    if coupon in COUPONS:
+        return COUPONS[coupon] // 2
+    if coupon.startswith("VIP"):
+        return vip_bonus
+    return 0
+
+
+def _tier_coupon_discount(subtotal_cents, tier, coupon):
+    if tier in _TIER_RULES:
+        high, low, vip_bonus = _TIER_RULES[tier]
+        if subtotal_cents > 10000:
+            return high + _coupon_bonus(coupon, vip_bonus)
+        return low
+    if tier == "bronze" and coupon in COUPONS:
+        return COUPONS[coupon] // 2
+    return 0
+
+
 def apply_discount_rules(subtotal_cents, tier, coupon, item_count, is_first_order):
     """Return the discount percentage for an order."""
-    discount = 0
-    if tier == "gold":
-        if subtotal_cents > 10000:
-            discount += 15
-            if coupon:
-                if coupon in COUPONS:
-                    discount += COUPONS[coupon] // 2
-                elif coupon.startswith("VIP"):
-                    discount += 5
-        else:
-            discount += 10
-    elif tier == "silver":
-        if subtotal_cents > 10000:
-            discount += 10
-            if coupon:
-                if coupon in COUPONS:
-                    discount += COUPONS[coupon] // 2
-                elif coupon.startswith("VIP"):
-                    discount += 3
-        else:
-            discount += 5
-    elif tier == "bronze":
-        if coupon and coupon in COUPONS:
-            discount += COUPONS[coupon] // 2
+    discount = _tier_coupon_discount(subtotal_cents, tier, coupon)
     for threshold, bonus in ((5, 1), (10, 2), (20, 4)):
         if item_count >= threshold:
-            if is_first_order:
-                discount += bonus + 1
-            else:
-                discount += bonus
+            discount += bonus + 1 if is_first_order else bonus
     if is_first_order and tier != "gold":
         discount += 2
     if discount > MAX_DISCOUNT_PERCENT:
