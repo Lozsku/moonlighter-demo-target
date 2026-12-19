@@ -103,4 +103,5 @@ def test_quote_table_rendering():
     assert len(build_customers()) == 3
     assert len(build_orders()) == 4
     table = format_table(["Tier", "Percent"], [("gold", pricing.tier_discount_percent("gold"))])
-    assert "gold" in table and "15" in table
+    assert "gold" in table
+    assert "15" in table
