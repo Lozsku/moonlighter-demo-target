@@ -27,9 +27,8 @@ def update_email(customer: Customer, email: str) -> Customer:
 
 
 def can_receive_offers(customer: Customer) -> bool:
-    if is_valid_email(customer.email):
-        if customer.tier != "bronze":
-            return True
+    if is_valid_email(customer.email) and customer.tier != "bronze":
+        return True
     return False
 
 
