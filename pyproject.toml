@@ -20,3 +20,4 @@ testpaths = ["tests"]
 
 [tool.coverage.run]
 source = ["tidepool"]
+relative_files = true
