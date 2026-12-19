@@ -33,7 +33,7 @@ def _cmd_restock(args, parser):
     # TODO: persist the restocked catalog somewhere
     try:
         qty = int(args.qty)
-    except:
+    except ValueError:
         print("qty must be a number")
         return 2
     print(f"{args.sku}: {restock(catalog, args.sku, qty)} in stock")
