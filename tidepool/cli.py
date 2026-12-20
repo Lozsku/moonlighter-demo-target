@@ -10,7 +10,6 @@ from tidepool.reports import report_text
 def _cmd_invoice(args, parser):
     catalog = sample_data.build_catalog()
     customers = {c.id: c for c in sample_data.build_customers()}
-    verbose_flag = args.order is None
     for order in sample_data.build_orders():
         if order.id == args.order:
             print(render_invoice(order, customers[order.customer_id], catalog))
