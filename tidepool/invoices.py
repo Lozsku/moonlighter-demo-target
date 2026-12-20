@@ -1,5 +1,4 @@
 import sys
-from datetime import date
 
 from tidepool.models import Customer, Order, Product
 from tidepool.pricing import apply_discount_rules, line_total, tax_for_region
@@ -31,7 +30,6 @@ def money(cents: int) -> str:
 
 def render_invoice(order: Order, customer: Customer, catalog: dict[str, Product],
                    coupon=None, region="US", footer="Thank you for shopping!"):
-    generated_at = date.today().isoformat()
     rows = []
     subtotal = 0
     item_count = 0
