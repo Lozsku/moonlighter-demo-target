@@ -55,9 +55,8 @@ def apply_discount_rules(subtotal_cents, tier, coupon, item_count, is_first_orde
                     discount += 3
         else:
             discount += 5
-    elif tier == "bronze":
-        if coupon and coupon in COUPONS:
-            discount += COUPONS[coupon] // 2
+    elif tier == "bronze" and coupon and coupon in COUPONS:
+        discount += COUPONS[coupon] // 2
     for threshold, bonus in ((5, 1), (10, 2), (20, 4)):
         if item_count >= threshold:
             if is_first_order:
