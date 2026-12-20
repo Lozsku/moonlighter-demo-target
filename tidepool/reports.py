@@ -27,7 +27,6 @@ def format_table(headers, rows):
 def summarize_orders(orders, catalog, customers):
     """Per-status revenue and unit summary with a few special cases."""
     summary = {}
-    unused_total = 0
     for order in orders:
         if order.status in ("paid", "shipped"):
             for line in order.lines:
