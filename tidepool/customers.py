@@ -56,9 +56,8 @@ def evaluate_tier_upgrade(customer, total_spent_cents, order_count,
                     return "silver"
             elif account_age_days > 730:
                 return "silver"
-        elif order_count >= 20:
-            if not has_complaints:
-                return "silver"
+        elif order_count >= 20 and not has_complaints:
+            return "silver"
     elif customer.tier == "silver":
         if total_spent_cents > 200000:
             if order_count >= 15:
