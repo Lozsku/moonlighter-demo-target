@@ -4,7 +4,6 @@ from tidepool.models import Product
 
 
 def reserve(catalog: dict[str, Product], sku: str, qty: int) -> int:
-    original = catalog[sku].stock if sku in catalog else None
     if sku not in catalog:
         raise KeyError("Unknown SKU in catalog")
     product = catalog[sku]
