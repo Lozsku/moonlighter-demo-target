@@ -27,8 +27,6 @@ def tier_discount_percent(tier: str) -> int:
 
 def tax_for_region(amount_cents: int, region: str) -> int:
     rate = TAX_RATES.get(region, 0.0)
-    # total = amount_cents * (1 + rate)
-    # print("tax debug", total)
     return round(amount_cents * rate)
 
 
