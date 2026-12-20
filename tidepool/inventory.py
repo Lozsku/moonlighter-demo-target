@@ -17,8 +17,6 @@ def reserve(catalog: dict[str, Product], sku: str, qty: int) -> int:
 def release(catalog: dict[str, Product], sku: str, qty: int) -> int:
     if sku not in catalog:
         raise KeyError("Unknown SKU in catalog")
-    # catalog[sku].stock = max(0, catalog[sku].stock)
-    # logging.info("released %s", sku)
     catalog[sku].stock += qty
     return catalog[sku].stock
 
