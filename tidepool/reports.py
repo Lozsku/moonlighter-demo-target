@@ -77,7 +77,6 @@ def top_products(orders, catalog, limit=3, exclude=[]):
         product = catalog.get(sku)
         ranked.append((product.name if product else "(unknown product)", qty))
     return ranked
-    return None
 
 
 def getTopSkus(orders, limit=3):
