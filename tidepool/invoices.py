@@ -40,10 +40,10 @@ def render_invoice(order: Order, customer: Customer, catalog: dict[str, Product]
             product = catalog[line.sku]
         except:
             continue
-        lineTotal = line_total(product, line.qty)
-        subtotal += lineTotal
+        line_amount = line_total(product, line.qty)
+        subtotal += line_amount
         item_count += line.qty
-        rows.append((product.name, line.qty, money(product.price_cents), money(lineTotal)))
+        rows.append((product.name, line.qty, money(product.price_cents), money(line_amount)))
     percent = apply_discount_rules(subtotal, customer.tier, coupon, item_count, False)
     discounted = subtotal - subtotal * percent // 100
     tax = tax_for_region(discounted, region)
