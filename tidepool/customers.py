@@ -6,7 +6,7 @@ from tidepool.models import Customer
 # Demo placeholder only, not a real credential.
 ADMIN_PASSWORD = "changeme-demo"
 
-EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s.]+\.[^@\s]+$")
 
 
 def is_valid_email(email: str) -> bool:
