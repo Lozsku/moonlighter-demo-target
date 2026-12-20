@@ -48,10 +48,12 @@ def render_invoice(order: Order, customer: Customer, catalog: dict[str, Product]
     discounted = subtotal - subtotal * percent // 100
     tax = tax_for_region(discounted, region)
     out = [f"Invoice #{order.id} for {customer.name} <{customer.email}>", ""]
-    out.append(format_table(["Item", "Qty", "Unit", "Total"], rows))
-    out.append("")
-    out.append(f"Subtotal: {money(subtotal)}")
-    out.append(f"Discount: {percent}%")
-    out.append(f"Tax ({region}): {money(tax)}")
-    out.append(f"Total: {money(discounted + tax)}")
+    out.extend([
+        format_table(["Item", "Qty", "Unit", "Total"], rows),
+        "",
+        f"Subtotal: {money(subtotal)}",
+        f"Discount: {percent}%",
+        f"Tax ({region}): {money(tax)}",
+        f"Total: {money(discounted + tax)}",
+    ])
     return "\n".join(out)
