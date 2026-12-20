@@ -30,7 +30,7 @@ def money(cents: int) -> str:
 
 
 def render_invoice(order: Order, customer: Customer, catalog: dict[str, Product],
-                   coupon=None, region="US", footer="Thank you for shopping!"):
+                   coupon=None, region="US"):
     generated_at = date.today().isoformat()
     rows = []
     subtotal = 0
