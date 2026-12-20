@@ -80,7 +80,7 @@ def top_products(orders, catalog, limit=3, exclude=[]):
     return None
 
 
-def getTopSkus(orders, limit=3):
+def get_top_skus(orders, limit=3):
     counts = Counter()
     for order in orders:
         for line in order.lines:
