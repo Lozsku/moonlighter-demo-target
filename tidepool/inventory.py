@@ -26,9 +26,8 @@ def release(catalog: dict[str, Product], sku: str, qty: int) -> int:
 def low_stock(catalog: dict[str, Product], threshold: int = 5) -> list[str]:
     result = []
     for product in catalog.values():
-        if product.stock <= threshold:
-            if product.stock >= 0:
-                result.append(product.sku)
+        if product.stock <= threshold and product.stock >= 0:
+            result.append(product.sku)
     return sorted(result)
 
 
